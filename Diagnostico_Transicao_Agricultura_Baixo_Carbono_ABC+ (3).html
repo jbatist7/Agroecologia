@@ -1,0 +1,1720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico de Transição para a Agricultura de Baixo Carbono — ABC+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest: #1F4D36;
+  --forest-light: #2F6B4A;
+  --soil: #6B4226;
+  --gold: #C79A2B;
+  --sky: #2E6E8E;
+  --paper: #F1EEDF;
+  --paper-dark: #E7E1CE;
+  --card: #FBF9F1;
+  --ink: #15140D;
+  --ink-soft: #3F3A29;
+  --line: #C3B78F;
+  --danger: #8C3A22;
+  --good: #2A5B3B;
+  --transicao: #8C6612;
+  --radius: 10px;
+  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --sans: "Work Sans", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: var(--serif); color: var(--forest); margin: 0 0 .5em; font-weight: 600; }
+p { margin: 0 0 .8em; }
+sub { font-size: .7em; }
+
+a { color: var(--sky); }
+
+.no-print { }
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  background: var(--forest);
+  color: #F6F3E7;
+  overflow: hidden;
+  padding: 2.6rem 1.5rem 5.2rem;
+}
+.hero-inner { max-width: 880px; margin: 0 auto; position: relative; z-index: 2; }
+.hero-autoria {
+  font-family: var(--sans);
+  font-size: .86rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  color: #E3F0E5;
+  margin-bottom: 1.1rem;
+}
+.hero h1 {
+  color: #FFFDF7;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  line-height: 1.14;
+  max-width: 20ch;
+  margin-bottom: .5rem;
+}
+.hero p.subtitulo {
+  font-family: var(--sans);
+  color: #EAF1E9;
+  max-width: 62ch;
+  font-size: 1rem;
+  margin-bottom: 0;
+}
+.hero-landscape {
+  position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: auto;
+  z-index: 1;
+}
+
+/* ---------- Layout ---------- */
+
+main { max-width: 880px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+
+section { margin-top: 2.4rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.4rem 1.5rem;
+}
+
+.section-title {
+  display: flex; align-items: baseline; gap: .6rem;
+  margin-bottom: .9rem;
+}
+.section-title h2 { margin: 0; font-size: 1.35rem; }
+.section-title .num { font-family: var(--serif); color: var(--gold); font-size: 1.1rem; }
+
+/* ---------- Identificação ---------- */
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.grid-3 { display: grid; grid-template-columns: 2fr 1fr; gap: .9rem; }
+@media (max-width: 620px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+label.campo { display: block; font-size: .9rem; font-weight: 600; color: var(--ink-soft); margin-bottom: .3rem; }
+label.campo span.obrigatorio { color: var(--danger); }
+
+input[type=text], input[type=number], input[type=date], textarea, select {
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: .58rem .65rem;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--ink);
+}
+textarea { resize: vertical; min-height: 4.2rem; }
+input:focus, textarea:focus, select:focus, button:focus-visible {
+  outline: 2px solid var(--sky); outline-offset: 1px;
+  border-color: var(--sky);
+}
+input::placeholder, textarea::placeholder { color: #6B664F; opacity: 1; }
+
+.campo-wrap { margin-bottom: .95rem; }
+
+.atividades-lista { display: flex; flex-wrap: wrap; gap: .5rem .9rem; margin-top: .2rem; }
+.atividades-lista label { display: flex; align-items: center; gap: .4rem; font-size: .95rem; font-weight: 500; }
+
+/* ---------- Manual ---------- */
+
+.manual details { margin-bottom: .5rem; }
+.manual summary { cursor: pointer; font-family: var(--serif); color: var(--forest); font-size: 1.05rem; font-weight: 600; padding: .3rem 0; }
+.manual .manual-bloco { padding: .3rem .1rem .9rem; font-size: .98rem; color: var(--ink); }
+.manual ul { margin: .3rem 0 .6rem 1.2rem; padding: 0; }
+.manual li { margin-bottom: .4rem; }
+
+.escala-legenda {
+  display: grid; grid-template-columns: auto 1fr; gap: .4rem .7rem; margin: .6rem 0;
+  font-size: .93rem; font-weight: 500;
+}
+.escala-legenda .nivel-num {
+  font-family: var(--serif); font-weight: 700; color: #fff;
+  background: var(--forest); border-radius: 50%; width: 1.7rem; height: 1.7rem;
+  display: flex; align-items: center; justify-content: center; font-size: .86rem;
+}
+
+.banda-legenda { display: flex; flex-wrap: wrap; gap: .6rem; margin: .7rem 0; }
+.banda-chip { border-radius: 999px; padding: .3rem .85rem; font-size: .87rem; font-weight: 700; }
+.banda-chip.consolidado { background: #DCEBD8; color: var(--good); }
+.banda-chip.transicao { background: #F2E4C4; color: var(--transicao); }
+.banda-chip.desafio { background: #F1DAD1; color: var(--danger); }
+
+/* ---------- Barra de progresso ---------- */
+
+.sticky {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--paper); border-bottom: 1.5px solid var(--line);
+  padding: .7rem 1.5rem; margin: 2rem -1.5rem 0;
+}
+.sticky-inner { max-width: 880px; margin: 0 auto; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.progresso-texto { font-size: .9rem; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.progresso-barra { flex: 1 1 160px; height: 8px; background: var(--paper-dark); border-radius: 999px; overflow: hidden; min-width: 100px; border: 1px solid var(--line); }
+.progresso-barra-fill { height: 100%; background: var(--gold); width: 0%; transition: width .25s ease; }
+.pontuacao-atual-wrap { font-size: .92rem; font-weight: 600; white-space: nowrap; }
+.pontuacao-atual-wrap strong { font-family: var(--serif); color: var(--forest); font-size: 1.1rem; }
+
+/* ---------- Dimensões (accordion) ---------- */
+
+.dim-card {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: var(--radius);
+  margin-bottom: .8rem; overflow: hidden;
+}
+.dim-card[open] { border-color: var(--forest-light); }
+.dim-card.na-ativo { opacity: .65; }
+
+.dim-header {
+  cursor: pointer; list-style: none; padding: 1rem 1.2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.dim-header::-webkit-details-marker { display: none; }
+.dim-header-main { display: flex; align-items: baseline; gap: .6rem; }
+.dim-index { font-family: var(--serif); color: var(--soil); font-weight: 700; }
+.dim-nome { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--forest); }
+.dim-header-meta { display: flex; align-items: center; gap: .7rem; }
+.ods-row { display: flex; gap: .3rem; }
+.ods-badge {
+  --ods-color: #888;
+  width: 1.5rem; height: 1.5rem; border-radius: 5px;
+  background: var(--ods-color); color: #fff; font-size: .7rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  text-shadow: 0 1px 1px rgba(0,0,0,.35);
+}
+.dim-score-pill {
+  font-size: .86rem; font-weight: 700; color: var(--forest);
+  background: var(--paper-dark); border: 1px solid var(--line);
+  border-radius: 999px; padding: .25rem .7rem; white-space: nowrap;
+}
+
+.dim-content { padding: 0 1.2rem 1.2rem; border-top: 1.5px solid var(--line); }
+.dim-resumo { color: var(--ink-soft); font-weight: 500; font-size: .94rem; margin-top: .9rem; }
+
+.na-toggle {
+  display: flex; align-items: center; gap: .5rem; font-size: .9rem; font-weight: 600; color: var(--soil);
+  background: var(--paper-dark); border: 1px solid var(--line); border-radius: 6px; padding: .5rem .7rem; margin-bottom: .8rem;
+}
+
+.indicador { margin-top: 1rem; }
+.indicador-nome { font-size: .98rem; font-weight: 600; color: var(--soil); border-bottom: 1.5px dashed var(--line); padding-bottom: .3rem; }
+
+.item { padding: .9rem 0; border-bottom: 1.5px solid var(--line); }
+.item:last-child { border-bottom: none; }
+.item-text { font-size: 1rem; font-weight: 600; color: var(--ink); margin-bottom: .5rem; }
+
+.scale { display: flex; gap: .4rem; flex-wrap: wrap; }
+.scale-btn {
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  border: 2px solid var(--line); background: #fff; color: var(--ink);
+  font-family: var(--serif); font-weight: 700; font-size: 1rem; cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s, transform .1s;
+}
+.scale-btn:hover { border-color: var(--forest-light); }
+.scale-btn:active { transform: scale(.94); }
+.scale-btn.selected { background: var(--forest); border-color: var(--forest); color: #fff; }
+.scale-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.item-desc { font-size: .92rem; font-weight: 500; color: var(--ink-soft); margin: .55rem 0 0; min-height: 1.2em; }
+
+/* ---------- Laudo ---------- */
+
+#laudo { }
+.laudo-placeholder { color: var(--ink-soft); font-weight: 500; font-style: italic; }
+
+.laudo-cabecalho h3, .laudo-resultado h3, .laudo-radar h3, .laudo-triagem h3,
+.laudo-recomendacoes h3, .laudo-consideracoes h3 {
+  font-size: 1.08rem; color: var(--soil); margin-top: 1.6rem; margin-bottom: .6rem;
+  border-bottom: 1.5px solid var(--line); padding-bottom: .3rem;
+}
+.laudo-cabecalho h3 { margin-top: 0; }
+
+.recap-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.2rem; }
+@media (max-width: 620px) { .recap-grid { grid-template-columns: 1fr; } }
+.recap-linha { display: flex; justify-content: space-between; gap: .6rem; font-size: .94rem; border-bottom: 1px dotted var(--line); padding: .3rem 0; }
+.recap-linha span { color: var(--ink-soft); font-weight: 500; }
+.recap-linha strong { font-weight: 700; }
+.recap-obs { margin-top: .7rem; font-size: .94rem; font-weight: 500; background: var(--paper-dark); padding: .6rem .8rem; border-radius: 6px; border: 1px solid var(--line); }
+
+.resultado-caixa { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
+.resultado-numero {
+  font-family: var(--serif); font-size: 3.2rem; color: var(--forest); font-weight: 700; line-height: 1;
+  background: var(--paper-dark); border: 1px solid var(--line); border-radius: 14px; padding: .6rem 1rem; min-width: 5.5rem; text-align: center;
+}
+.resultado-numero span { font-size: 1.2rem; color: var(--ink-soft); font-weight: 600; }
+.resultado-texto { flex: 1 1 260px; }
+.resultado-estagio { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; color: var(--forest); margin-bottom: .3rem; }
+.resultado-cobertura { font-size: .88rem; font-weight: 600; color: var(--ink-soft); }
+
+.radar-wrap { display: flex; gap: 1.6rem; flex-wrap: wrap; align-items: flex-start; }
+.radar-svg { width: 100%; max-width: 320px; flex: 0 0 auto; }
+.radar-ring { fill: none; stroke: var(--line); }
+.radar-axis { stroke: var(--line); }
+.radar-data { fill: rgba(199,154,43,.35); stroke: var(--gold); stroke-width: 2.5; }
+.radar-label { font-family: var(--sans); font-size: 12px; font-weight: 700; fill: var(--ink-soft); }
+
+table.tabela-dim { border-collapse: collapse; width: 100%; font-size: .9rem; font-weight: 500; flex: 1 1 320px; }
+table.tabela-dim th, table.tabela-dim td { border-bottom: 1.5px solid var(--line); padding: .5rem .5rem; text-align: left; vertical-align: middle; }
+table.tabela-dim th { color: var(--soil); font-weight: 700; }
+tr.linha-na td { color: var(--ink-soft); font-style: italic; }
+
+.triagem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+@media (max-width: 720px) { .triagem-grid { grid-template-columns: 1fr; } }
+.triagem-col { border-radius: 8px; padding: .8rem .9rem; font-size: .88rem; font-weight: 500; border: 1px solid rgba(0,0,0,.08); }
+.triagem-col h4 { font-family: var(--sans); font-size: .92rem; font-weight: 700; margin-bottom: .5rem; display: flex; justify-content: space-between; align-items: center; }
+.triagem-col ul { margin: 0; padding-left: 1.1rem; }
+.triagem-col li { margin-bottom: .45rem; }
+.triagem-dim { font-weight: 800; margin-right: .3rem; }
+.triagem-count { background: rgba(0,0,0,.1); border-radius: 999px; padding: .1rem .55rem; font-size: .78rem; font-weight: 700; }
+.triagem-vazio { color: var(--ink-soft); font-style: italic; }
+.triagem-col.consolidado { background: #DCEBD8; color: #1E4A2C; }
+.triagem-col.transicao { background: #F2E4C4; color: #5C4409; }
+.triagem-col.desafio { background: #F1DAD1; color: #6B2914; }
+
+.recomendacoes-lista { padding-left: 1.2rem; font-size: .96rem; font-weight: 500; }
+.recomendacoes-lista li { margin-bottom: .6rem; }
+
+.laudo-consideracoes p { font-size: .93rem; font-weight: 500; color: var(--ink-soft); }
+
+.laudo-assinatura { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 2.2rem; }
+.assinatura-bloco { flex: 1 1 220px; text-align: center; }
+.assinatura-bloco .linha { display: block; border-top: 1.5px solid var(--ink); margin-bottom: .4rem; padding-top: 2.4rem; }
+.assinatura-bloco small { color: var(--ink-soft); font-weight: 600; }
+
+.laudo-rodape { margin-top: 1.6rem; font-size: .82rem; font-weight: 500; color: var(--ink-soft); border-top: 1.5px dashed var(--line); padding-top: .7rem; }
+
+/* ---------- Plano de ação ---------- */
+
+.plano-intro { font-size: .95rem; font-weight: 500; color: var(--ink-soft); }
+.plano-tabela-wrap { overflow-x: auto; }
+table.plano-tabela { border-collapse: collapse; width: 100%; min-width: 560px; margin-top: .8rem; }
+table.plano-tabela th {
+  text-align: left; font-size: .88rem; font-weight: 700; color: var(--soil);
+  background: var(--paper-dark); border: 1.5px solid var(--line); padding: .55rem .6rem;
+}
+table.plano-tabela td { border: 1.5px solid var(--line); padding: .4rem; vertical-align: top; }
+table.plano-tabela td.col-atividade { width: 46%; }
+table.plano-tabela td.col-responsavel { width: 22%; }
+table.plano-tabela td.col-prazo { width: 22%; }
+table.plano-tabela td.col-remover { width: 4%; text-align: center; }
+table.plano-tabela input[type=text] { border: 1.5px solid transparent; background: #fff; font-size: .94rem; font-weight: 500; padding: .45rem .5rem; }
+table.plano-tabela input[type=text]:hover { border-color: var(--line); }
+table.plano-tabela input[type=text]:focus { border-color: var(--sky); outline: none; }
+.plano-input {
+  min-height: 2.3rem;
+  border: 1.5px solid transparent;
+  border-radius: 4px;
+  background: #fff;
+  font-family: var(--sans);
+  font-size: .94rem;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: .45rem .5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.plano-input:hover { border-color: var(--line); }
+.plano-input:focus { border-color: var(--sky); background: #fff; }
+.plano-input:empty:before { content: attr(data-placeholder); color: #6B664F; font-style: italic; }
+.plano-remover {
+  border: none; background: transparent; color: var(--danger); font-weight: 800; font-size: 1.1rem;
+  cursor: pointer; line-height: 1; padding: .3rem;
+}
+.plano-remover:hover { text-decoration: underline; }
+.plano-acoes { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1rem; }
+.plano-vazio { font-size: .92rem; font-weight: 500; color: var(--ink-soft); font-style: italic; margin-top: .8rem; }
+
+/* ---------- Ações ---------- */
+
+.actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 2rem; }
+.btn {
+  font-family: var(--sans); font-size: .94rem; font-weight: 700; cursor: pointer;
+  border-radius: 999px; padding: .7rem 1.3rem; border: 1.5px solid var(--forest);
+  background: var(--forest); color: #fff; transition: background .15s, color .15s;
+}
+.btn:hover { background: var(--forest-light); }
+.btn.secundario { background: transparent; color: var(--forest); }
+.btn.secundario:hover { background: var(--paper-dark); }
+.btn.pequeno { font-size: .84rem; padding: .5rem 1rem; }
+
+footer.rodape { text-align: center; font-size: .84rem; font-weight: 500; color: var(--ink-soft); padding: 2rem 1.5rem 3rem; }
+
+/* ---------- Impressão ---------- */
+
+@media print {
+  .no-print, .sticky, .actions { display: none !important; }
+  .hero { background: #fff !important; color: var(--ink) !important; padding: 0 0 1rem; }
+  .hero-landscape { display: none !important; }
+  .hero h1, .hero p.subtitulo, .hero-autoria { color: var(--ink) !important; }
+  .hero h1 { border-bottom: 3px solid var(--gold); padding-bottom: .5rem; }
+  body { background: #fff; }
+  main { padding: 0 .2rem; max-width: 100%; }
+  .card, .dim-card { border: 1px solid #666; break-inside: avoid; }
+  .dim-content { display: block !important; }
+  a { color: var(--ink); text-decoration: none; }
+  .scale-btn { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .scale-btn.selected { background: var(--forest) !important; color: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .radar-data { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  section { break-inside: avoid-page; }
+  #laudo { break-before: page; }
+  table.plano-tabela input[type=text] { border: 1px solid #999; }
+  .plano-input { border: 1px solid #999 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .plano-remover { display: none !important; }
+
+  body.print-summary-only #identificacao,
+  body.print-summary-only #manual,
+  body.print-summary-only .sticky,
+  body.print-summary-only #dimensoes {
+    display: none !important;
+  }
+  body.print-summary-only #laudo { break-before: avoid; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-autoria">Autoria: <span id="autoria-nome"></span> — <span id="autoria-instituicao"></span></p>
+    <h1>Diagnóstico de transição para a agricultura de baixo carbono</h1>
+    <p class="subtitulo">Instrumento técnico-tecnológico para diagnóstico e monitoramento a ser utilizado por profissionais da Extensão Rural, com a participação direta da familia atendida. O formulário está organizado pelos seguintes elementos: dimensões, indicadores e itens de verificação. Os elementos foram criados com base no Plano Setorial para Adaptação à Mudança do Clima e Baixa Emissão de Carbono na Agropecuária — ABC+ (2020-2030), do Ministério da Agricultura, Pecuária e Abastecimento (MAPA), e vinculados aos Objetivos de Desenvolvimento Sustentável (ODS).</p>
+  </div>
+  <svg class="hero-landscape" viewBox="0 0 1200 170" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,170 L0,90 C150,40 300,120 460,70 C620,20 760,110 940,60 C1060,25 1140,70 1200,55 L1200,170 Z" fill="#C79A2B" opacity="0.9"/>
+    <path d="M0,170 L0,120 C180,80 340,150 520,110 C700,70 860,140 1040,100 C1120,82 1160,100 1200,95 L1200,170 Z" fill="#2E6E8E" opacity="0.85"/>
+    <path d="M0,170 L0,145 C220,120 380,165 600,140 C820,115 980,160 1200,130 L1200,170 Z" fill="#2F6B4A"/>
+  </svg>
+</header>
+
+<main>
+
+  <section id="identificacao" class="card">
+    <div class="section-title"><span class="num">§1</span><h2>Identificação</h2></div>
+
+    <div class="grid-2">
+      <div class="campo-wrap">
+        <label class="campo" for="ident-nome">Família / produtor(a) responsável</label>
+        <input type="text" id="ident-nome" placeholder="Nome da família ou do(a) produtor(a)">
+      </div>
+      <div class="campo-wrap">
+        <label class="campo" for="ident-comunidade">Comunidade / assentamento / território</label>
+        <input type="text" id="ident-comunidade" placeholder="Ex.: Comunidade Rural do...">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="campo-wrap">
+        <label class="campo" for="ident-municipio">Município</label>
+        <input type="text" id="ident-municipio">
+      </div>
+      <div class="campo-wrap">
+        <label class="campo" for="ident-uf">UF</label>
+        <input type="text" id="ident-uf" maxlength="2" placeholder="Ex.: PE">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="campo-wrap">
+        <label class="campo" for="ident-area">Área total da propriedade (ha)</label>
+        <input type="number" id="ident-area" min="0" step="0.1">
+      </div>
+      <div class="campo-wrap">
+        <label class="campo" for="ident-data">Data da avaliação</label>
+        <input type="date" id="ident-data">
+      </div>
+    </div>
+
+    <div class="campo-wrap">
+      <label class="campo">Principais atividades da propriedade</label>
+      <div class="atividades-lista">
+        <label><input type="checkbox" class="ident-ativ" value="Agricultura"> Agricultura</label>
+        <label><input type="checkbox" class="ident-ativ" value="Pecuária"> Pecuária</label>
+        <label><input type="checkbox" class="ident-ativ" value="Agroindústria / beneficiamento"> Agroindústria / beneficiamento</label>
+        <label><input type="checkbox" class="ident-ativ" value="Extrativismo"> Extrativismo</label>
+        <label><input type="checkbox" class="ident-ativ" value="Outra"> Outra:
+          <input type="text" id="ident-outra-atividade" style="width:10rem; display:inline-block; padding:.25rem .4rem;">
+        </label>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="campo-wrap">
+        <label class="campo" for="ident-tecnico">Técnico(a) responsável pela avaliação</label>
+        <input type="text" id="ident-tecnico">
+      </div>
+      <div class="campo-wrap">
+        <label class="campo" for="ident-instituicao">Instituição / organização (ATER, órgão público, sociedade civil)</label>
+        <input type="text" id="ident-instituicao">
+      </div>
+    </div>
+
+    <div class="campo-wrap">
+      <label class="campo" for="ident-obs">Observações gerais do(a) técnico(a)</label>
+      <textarea id="ident-obs" placeholder="Contexto da propriedade, limitações da visita, pontos a aprofundar em campo, etc."></textarea>
+    </div>
+  </section>
+
+  <section id="manual" class="card manual">
+    <div class="section-title"><span class="num">§2</span><h2>Manual de preenchimento e interpretação</h2></div>
+    <p>Leia este manual antes de iniciar a avaliação por dimensões. Ele explica como pontuar cada item, o que cada faixa de pontuação representa e como interpretar o laudo técnico gerado automaticamente ao final do formulário.</p>
+
+    <details open>
+      <summary>Como preencher</summary>
+      <div class="manual-bloco">
+        <ul>
+          <li>O formulário está organizado em <strong>8 dimensões</strong>, cada uma dividida em <strong>indicadores</strong> e, dentro deles, em <strong>itens</strong> avaliáveis.</li>
+          <li>Para cada item, escolha uma pontuação de <strong>0 a 5</strong>, observando a descrição que aparece abaixo do item ao passar o cursor ou tocar em cada número — 0 representa o padrão de agricultura convencional e 5 representa a prática plenamente consolidada de baixo carbono.</li>
+          <li>A pontuação deve refletir a situação real observada na propriedade, com base em visita técnica, e não a intenção ou o planejamento futuro do produtor.</li>
+          <li>Caso uma dimensão não se aplique à propriedade (por exemplo, "Manejo de Pastagens e Pecuária" quando não há criação animal), marque a opção <em>"Não se aplica"</em> no início da dimensão — ela será excluída automaticamente do cálculo.</li>
+          <li>Todos os campos podem ser preenchidos e revisados livremente; o laudo técnico é recalculado automaticamente a cada resposta.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Gabarito — escala geral de referência</summary>
+      <div class="manual-bloco">
+        <p>Esta escala geral orienta a leitura de todos os itens. Cada item também possui descritores específicos, mais precisos, exibidos durante o preenchimento.</p>
+        <div class="escala-legenda" id="escala-geral-lista"></div>
+      </div>
+    </details>
+
+    <details>
+      <summary>Como interpretar os resultados</summary>
+      <div class="manual-bloco">
+        <p><strong>Classificação geral (0 a 5):</strong> a pontuação geral e de cada dimensão é classificada em cinco estágios, do Estágio 0 (Agricultura Convencional) ao Estágio 4 (Baixo Carbono Consolidado), detalhados no laudo técnico.</p>
+        <p><strong>Triagem por item:</strong> além da média por dimensão, o laudo classifica cada item individualmente em três faixas, para orientar prioridades de ação:</p>
+        <div class="banda-legenda">
+          <span class="banda-chip consolidado">Consolidados — pontuação 4 e 5</span>
+          <span class="banda-chip transicao">Em transição — pontuação 3</span>
+          <span class="banda-chip desafio">Desafios prioritários — pontuação 0 a 2</span>
+        </div>
+        <p>O laudo técnico é gerado automaticamente, em tempo real, logo abaixo das dimensões, podendo ser impresso/salvo em PDF (completo ou apenas cabeçalho e laudo) e exportado em CSV para uso em planilhas ou bancos de dados.</p>
+      </div>
+    </details>
+  </section>
+
+  <div class="sticky no-print">
+    <div class="sticky-inner">
+      <span class="progresso-texto" id="progresso-texto">0 de 0 itens avaliados</span>
+      <div class="progresso-barra"><div class="progresso-barra-fill" id="progresso-barra-fill"></div></div>
+      <span class="pontuacao-atual-wrap">Pontuação geral atual: <strong id="pontuacao-atual">—</strong></span>
+    </div>
+  </div>
+
+  <section id="dimensoes">
+    <div class="section-title"><span class="num">§3</span><h2>Avaliação por dimensões</h2></div>
+    <div id="dimensoes-lista"></div>
+  </section>
+
+  <section id="laudo" class="card">
+    <div class="section-title"><span class="num">§4</span><h2>Laudo técnico (gerado automaticamente)</h2></div>
+    <div id="laudo-conteudo"></div>
+  </section>
+
+  <section id="planejamento" class="card">
+    <div class="section-title"><span class="num">§5</span><h2>Plano de ação</h2></div>
+    <p class="plano-intro">Tabela editável para o(a) técnico(a), em conjunto e concordânca com a família, registrar as ações combinadas para a superação das fragilidades identificadas no laudo — indicando o que será feito, quem é responsável e o prazo combinado para a realização.</p>
+    <div class="plano-tabela-wrap">
+      <table class="plano-tabela">
+        <thead>
+          <tr>
+            <th class="col-atividade">Atividade</th>
+            <th class="col-responsavel">Responsável</th>
+            <th class="col-prazo">Prazo</th>
+            <th class="col-remover no-print"></th>
+          </tr>
+        </thead>
+        <tbody id="plano-corpo"></tbody>
+      </table>
+    </div>
+    <div class="plano-acoes no-print">
+      <button class="btn secundario pequeno" id="btn-plano-add" type="button">+ Adicionar linha</button>
+      <button class="btn secundario pequeno" id="btn-plano-sugerir" type="button">Sugerir a partir dos desafios identificados</button>
+      <button class="btn pequeno" id="btn-plano-csv" type="button">Exportar plano de ação (CSV)</button>
+    </div>
+  </section>
+
+  <div class="actions no-print">
+    <button class="btn" id="btn-csv" type="button">Exportar CSV da avaliação (para planilha / banco de dados)</button>
+    <button class="btn secundario" id="btn-print-full" type="button">Salvar/imprimir PDF completo</button>
+    <button class="btn secundario" id="btn-print-resumo" type="button">Salvar/imprimir PDF (cabeçalho + laudo + plano)</button>
+  </div>
+
+</main>
+
+<footer class="rodape no-print">
+  Ferramenta de diagnóstico com base no Plano ABC+ (MAPA, 2021) — elaboração: <span id="autoria-nome2"></span>, <span id="autoria-instituicao2"></span>. Uso livre por instituições públicas e privadas da sociedade civil que atuam com serviços de Extensão Rural junto à agricultura familiar.
+</footer>
+
+<script>
+// Modelo de dados do Diagnóstico de Transição para a Agricultura de Baixo Carbono
+// Baseado nas estratégias e SPS_ABC do Plano ABC+ (2020-2030) - MAPA
+
+const AUTORIA = {
+  autora: "Rosangela",
+  instituicao: "UNIVASF – Universidade Federal do Vale do São Francisco",
+  baseTecnica: "Plano Setorial para Adaptação à Mudança do Clima e Baixa Emissão de Carbono na Agropecuária – ABC+ (2020-2030), MAPA"
+};
+
+const ODS = {
+  1:  { nome: "Erradicação da Pobreza", cor: "#E5243B" },
+  2:  { nome: "Fome Zero e Agricultura Sustentável", cor: "#DDA63A" },
+  4:  { nome: "Educação de Qualidade", cor: "#C5192D" },
+  6:  { nome: "Água Potável e Saneamento", cor: "#26BDE2" },
+  7:  { nome: "Energia Limpa e Acessível", cor: "#FCC30B" },
+  8:  { nome: "Trabalho Decente e Crescimento Econômico", cor: "#A21942" },
+  12: { nome: "Consumo e Produção Responsáveis", cor: "#BF8B2E" },
+  13: { nome: "Ação contra a Mudança Global do Clima", cor: "#3F7E44" },
+  15: { nome: "Vida Terrestre", cor: "#56C02B" },
+  16: { nome: "Paz, Justiça e Instituições Eficazes", cor: "#00689D" },
+  17: { nome: "Parcerias e Meios de Implementação", cor: "#19486A" }
+};
+
+// Escala geral de referência (âncora), usada como apoio interpretativo.
+// Cada item possui, além disso, descritores específicos por nível.
+const ESCALA_GERAL = [
+  "Prática convencional / inexistente",
+  "Consciência inicial, sem prática efetiva",
+  "Prática iniciada, adoção pontual ou experimental",
+  "Prática em consolidação, adoção parcial e regular",
+  "Prática consolidada na maior parte da área/rebanho/atividade",
+  "Prática plenamente consolidada, sistematizada e monitorada"
+];
+
+const DIMENSOES = [
+  {
+    id: "D1",
+    nome: "Solo e Práticas Conservacionistas",
+    resumo: "Manejo do solo, cobertura e diversificação de culturas.",
+    ods: [2, 13, 15],
+    indicadores: [
+      {
+        id: "D1-I1",
+        nome: "Manejo do solo",
+        itens: [
+          {
+            id: "D1-I1-Q1",
+            texto: "Mobilização/revolvimento do solo (preparo do solo)",
+            niveis: [
+              "Aração/gradagem convencional em toda a área; solo frequentemente exposto",
+              "Redução do revolvimento em pequena parte da área, sem planejamento",
+              "Preparo reduzido em parte significativa da área",
+              "Plantio direto ou cultivo mínimo na maior parte da área",
+              "Plantio direto consolidado em quase toda a área, com rotação associada",
+              "Solo sem revolvimento em toda a propriedade, cobertura permanente e manejo monitorado"
+            ]
+          },
+          {
+            id: "D1-I1-Q2",
+            texto: "Cobertura do solo (resíduos culturais ou cobertura viva)",
+            niveis: [
+              "Solo descoberto na maior parte do ano",
+              "Cobertura ocasional, sem planejamento",
+              "Cobertura em parte da área, em alguns períodos do ano",
+              "Cobertura na maior parte da área, na maior parte do ano",
+              "Cobertura permanente na maior parte da área",
+              "Solo com cobertura permanente em toda a propriedade e manejo de palhada"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D1-I2",
+        nome: "Diversificação de culturas",
+        itens: [
+          {
+            id: "D1-I2-Q1",
+            texto: "Rotação e/ou consórcio de culturas",
+            niveis: [
+              "Monocultivo, mesma cultura ano após ano",
+              "Rotação ocasional, sem planejamento",
+              "Rotação simples entre duas culturas",
+              "Rotação planejada entre três ou mais culturas, ou consórcios pontuais",
+              "Rotação/consórcio consolidados na maior parte da área",
+              "Diversificação plena, com rotação planejada e acompanhada"
+            ]
+          },
+          {
+            id: "D1-I2-Q2",
+            texto: "Uso de adubação verde / plantas de cobertura",
+            niveis: [
+              "Não utiliza",
+              "Já experimentou, sem continuidade",
+              "Usa em pequena área, ocasionalmente",
+              "Usa regularmente em parte da área",
+              "Usa na maior parte da área, de forma planejada",
+              "Prática consolidada em toda a área, integrada ao sistema produtivo"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "D2",
+    nome: "Sistemas Integrados e Diversificação Produtiva",
+    resumo: "Integração Lavoura-Pecuária-Floresta (ILPF) e sistemas agroflorestais.",
+    ods: [2, 13, 15],
+    indicadores: [
+      {
+        id: "D2-I1",
+        nome: "Integração Lavoura-Pecuária-Floresta",
+        itens: [
+          {
+            id: "D2-I1-Q1",
+            texto: "Adoção de sistemas integrados (ILP, IPF ou ILPF)",
+            niveis: [
+              "Sistemas de produção separados, sem qualquer integração",
+              "Conhece a prática, mas não adota",
+              "Adoção experimental em pequena área",
+              "Sistema integrado implantado em parte da propriedade",
+              "Sistema integrado consolidado na maior parte da propriedade",
+              "Propriedade totalmente estruturada em sistemas integrados"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D2-I2",
+        nome: "Sistemas agroflorestais e agrobiodiversidade",
+        itens: [
+          {
+            id: "D2-I2-Q1",
+            texto: "Presença de árvores e sistemas agroflorestais (SAFs) nas áreas produtivas",
+            niveis: [
+              "Ausência de árvores nas áreas de produção",
+              "Árvores isoladas, sem planejamento",
+              "Arborização pontual (cercas vivas, quebra-vento)",
+              "SAF implantado em parte da propriedade",
+              "SAF consolidado e produtivo em área significativa",
+              "SAF plenamente integrado ao sistema produtivo, com diversidade de estratos"
+            ]
+          },
+          {
+            id: "D2-I2-Q2",
+            texto: "Diversidade de espécies cultivadas (agrobiodiversidade)",
+            niveis: [
+              "Poucas espécies (uma ou duas), sem diversidade",
+              "Diversidade baixa, restrita ao quintal",
+              "Diversidade moderada, sem integração produtiva",
+              "Diversidade significativa, parte comercializada",
+              "Alta diversidade, produção e autoconsumo diversificados",
+              "Sistema plenamente diversificado, com valorização de espécies nativas e regionais"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "D3",
+    nome: "Manejo de Pastagens e Pecuária",
+    resumo: "Recuperação de pastagens degradadas e manejo animal.",
+    ods: [2, 13, 15],
+    aplicavelPadrao: true,
+    perguntaAplicabilidade: "Esta dimensão se aplica à propriedade (há criação animal)?",
+    indicadores: [
+      {
+        id: "D3-I1",
+        nome: "Recuperação e manejo de pastagens",
+        itens: [
+          {
+            id: "D3-I1-Q1",
+            texto: "Situação geral da pastagem",
+            niveis: [
+              "Pastagem degradada, solo exposto, baixa capacidade de suporte",
+              "Sinais de degradação, sem ação de recuperação",
+              "Recuperação iniciada em parte da área",
+              "Pastagem em recuperação/manejada em parte significativa da área",
+              "Pastagem recuperada e manejada na maior parte da área",
+              "Pastagem totalmente recuperada, com manejo consolidado"
+            ]
+          },
+          {
+            id: "D3-I1-Q2",
+            texto: "Manejo rotacionado e capacidade de suporte",
+            niveis: [
+              "Pastejo contínuo, sem divisão de piquetes",
+              "Divisão inicial de piquetes, sem rotação planejada",
+              "Rotação parcial, com poucos piquetes",
+              "Rotação planejada, com piquetes definidos",
+              "Manejo rotacionado consolidado e monitorado",
+              "Manejo intensivo/rotacionado com monitoramento contínuo da forragem"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D3-I2",
+        nome: "Eficiência produtiva e sanidade animal",
+        itens: [
+          {
+            id: "D3-I2-Q1",
+            texto: "Manejo sanitário, nutricional e genético do rebanho",
+            niveis: [
+              "Sem controle sanitário/nutricional; genética não trabalhada",
+              "Ações pontuais e informais",
+              "Calendário sanitário básico",
+              "Manejo sanitário e nutricional regular, com alguma melhoria genética",
+              "Manejo consolidado, com melhoramento genético em curso",
+              "Manejo pleno: sanidade, nutrição e genética integrados e monitorados"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "D4",
+    nome: "Recursos Hídricos",
+    resumo: "Conservação de nascentes e uso racional da água.",
+    ods: [6, 13],
+    indicadores: [
+      {
+        id: "D4-I1",
+        nome: "Proteção de nascentes e mananciais",
+        itens: [
+          {
+            id: "D4-I1-Q1",
+            texto: "Conservação de nascentes e cursos d'água",
+            niveis: [
+              "Nascentes/cursos d'água sem proteção, com acesso livre de animais",
+              "Alguma consciência sobre o tema, sem ação prática",
+              "Proteção parcial (cercamento) de parte das nascentes",
+              "Nascentes e áreas ripárias protegidas na maior parte da propriedade",
+              "Proteção consolidada, com recuperação de vegetação em curso",
+              "Todas as nascentes e APPs hídricas protegidas e recuperadas"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D4-I2",
+        nome: "Uso racional da água",
+        itens: [
+          {
+            id: "D4-I2-Q1",
+            texto: "Captação, armazenamento e eficiência no uso da água",
+            niveis: [
+              "Sem sistema de captação/armazenamento; uso não planejado",
+              "Captação simples, sem controle de uso",
+              "Alguma tecnologia de uso racional (ex.: cisterna) em uso parcial",
+              "Sistema eficiente (gotejo, aspersão ou similar) em parte da área",
+              "Sistema eficiente consolidado, com monitoramento de uso",
+              "Gestão hídrica plena: captação, uso eficiente e reuso monitorados"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "D5",
+    nome: "Florestas, APP/RL e Regularização Ambiental",
+    resumo: "Situação do CAR, RL/APP e conservação florestal.",
+    ods: [13, 15, 16],
+    indicadores: [
+      {
+        id: "D5-I1",
+        nome: "Regularização ambiental",
+        itens: [
+          {
+            id: "D5-I1-Q1",
+            texto: "Situação do Cadastro Ambiental Rural (CAR) e da Reserva Legal/APP",
+            niveis: [
+              "Propriedade sem CAR; situação ambiental desconhecida",
+              "CAR em processo de elaboração",
+              "CAR registrado; RL/APP com pendências não iniciadas",
+              "CAR regularizado; recuperação de RL/APP iniciada",
+              "RL/APP em recuperação avançada, dentro do prazo/plano",
+              "Propriedade com CAR e RL/APP totalmente regularizados"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D5-I2",
+        nome: "Florestas plantadas e remanescentes",
+        itens: [
+          {
+            id: "D5-I2-Q1",
+            texto: "Conservação de remanescentes e/ou plantio florestal",
+            niveis: [
+              "Sem áreas de floresta plantada; remanescentes sob pressão",
+              "Remanescentes existentes, sem manejo de conservação",
+              "Conservação passiva dos remanescentes",
+              "Plantio florestal ou recuperação florestal iniciada",
+              "Área de floresta plantada/recuperada consolidada",
+              "Manejo florestal sustentável estabelecido, com produção associada"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "D6",
+    nome: "Resíduos, Dejetos Animais e Energia",
+    resumo: "Tratamento de dejetos, resíduos sólidos e fontes de energia.",
+    ods: [7, 12, 13],
+    indicadores: [
+      {
+        id: "D6-I1",
+        nome: "Tratamento de dejetos e resíduos",
+        itens: [
+          {
+            id: "D6-I1-Q1",
+            texto: "Destinação dos dejetos animais",
+            niveis: [
+              "Dejetos sem tratamento, lançados diretamente no ambiente",
+              "Alguma contenção, sem tratamento",
+              "Tratamento parcial (esterqueira simples)",
+              "Sistema de tratamento (compostagem/biodigestor) em uso parcial",
+              "Sistema de tratamento consolidado, com reaproveitamento como adubo",
+              "Tratamento pleno, com reaproveitamento energético e/ou como insumo"
+            ]
+          },
+          {
+            id: "D6-I1-Q2",
+            texto: "Manejo de resíduos sólidos e embalagens de insumos",
+            niveis: [
+              "Queima ou descarte inadequado de resíduos e embalagens",
+              "Descarte parcialmente adequado",
+              "Separação básica de resíduos",
+              "Destinação adequada da maior parte dos resíduos",
+              "Destinação adequada consolidada, incluindo embalagens de insumos",
+              "Gestão plena de resíduos, com redução e reaproveitamento"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D6-I2",
+        nome: "Uso de energias renováveis",
+        itens: [
+          {
+            id: "D6-I2-Q1",
+            texto: "Fontes de energia utilizadas na propriedade",
+            niveis: [
+              "Uso exclusivo de fontes convencionais (lenha nativa, rede sem eficiência)",
+              "Consciência sobre alternativas, sem adoção",
+              "Uso pontual de energia renovável (ex.: aquecimento solar simples)",
+              "Uso parcial de fontes renováveis (solar, biogás)",
+              "Fontes renováveis consolidadas para parte relevante da demanda",
+              "Matriz energética da propriedade majoritariamente renovável"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "D7",
+    nome: "Assistência Técnica, Capacitação e Gestão da Informação",
+    resumo: "Acesso à ATER, capacitações e registro de dados da propriedade.",
+    ods: [4, 17],
+    indicadores: [
+      {
+        id: "D7-I1",
+        nome: "Acesso à ATER e capacitação",
+        itens: [
+          {
+            id: "D7-I1-Q1",
+            texto: "Acompanhamento técnico",
+            niveis: [
+              "Sem acesso a assistência técnica",
+              "Acesso esporádico ou eventual",
+              "Acompanhamento técnico ocasional",
+              "Acompanhamento técnico regular",
+              "Acompanhamento técnico contínuo e planejado",
+              "Assistência técnica contínua, com plano de manejo formalizado"
+            ]
+          },
+          {
+            id: "D7-I1-Q2",
+            texto: "Participação em capacitações sobre práticas de baixo carbono (SPS_ABC)",
+            niveis: [
+              "Nunca participou",
+              "Já ouviu falar, sem participação",
+              "Participou de alguma capacitação pontual",
+              "Participa ocasionalmente de capacitações",
+              "Participa regularmente, aplicando o aprendizado",
+              "Participação contínua, multiplicando conhecimento na comunidade"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D7-I2",
+        nome: "Registro e gestão de dados da propriedade",
+        itens: [
+          {
+            id: "D7-I2-Q1",
+            texto: "Registro de práticas, custos e resultados produtivos",
+            niveis: [
+              "Nenhum registro das práticas/produção",
+              "Registros informais e esparsos",
+              "Registros básicos de produção",
+              "Registros regulares de práticas e produção",
+              "Sistema de registro consolidado (caderno de campo, planilha)",
+              "Gestão de dados consolidada e usada para tomada de decisão"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: "D8",
+    nome: "Mercados, Renda e Reconhecimento",
+    resumo: "Acesso a crédito, certificação e valorização da produção sustentável.",
+    ods: [1, 8, 12],
+    indicadores: [
+      {
+        id: "D8-I1",
+        nome: "Acesso a crédito e instrumentos financeiros",
+        itens: [
+          {
+            id: "D8-I1-Q1",
+            texto: "Acesso a crédito rural voltado à sustentabilidade (ex.: Pronaf ABC+)",
+            niveis: [
+              "Sem acesso ou conhecimento de linhas de crédito para baixo carbono",
+              "Conhece, mas nunca acessou",
+              "Já acessou uma vez, sem continuidade",
+              "Acessa ocasionalmente linhas voltadas à sustentabilidade",
+              "Acessa regularmente, com planejamento",
+              "Acesso consolidado e recorrente a instrumentos financeiros sustentáveis"
+            ]
+          }
+        ]
+      },
+      {
+        id: "D8-I2",
+        nome: "Valorização e mercado dos produtos",
+        itens: [
+          {
+            id: "D8-I2-Q1",
+            texto: "Certificação, identificação de origem ou diferenciação de mercado",
+            niveis: [
+              "Nenhuma diferenciação ou certificação",
+              "Interesse manifestado, sem ação",
+              "Em processo de certificação/organização",
+              "Certificação ou diferenciação obtida para parte da produção",
+              "Certificação/diferenciação consolidada, com acesso a mercados diferenciados",
+              "Produção plenamente reconhecida e valorizada, com preço diferenciado"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+];
+
+// Estágios de classificação (0 a 5)
+const ESTAGIOS = [
+  { min: 0,   max: 1.0, nome: "Estágio 0 – Agricultura Convencional",
+    texto: "A propriedade opera predominantemente sob o padrão convencional, com baixa ou nenhuma adoção de práticas de baixo carbono." },
+  { min: 1.0, max: 2.0, nome: "Estágio 1 – Transição Inicial",
+    texto: "Há sinais iniciais de mudança, com práticas isoladas e experimentais, ainda sem planejamento nem regularidade." },
+  { min: 2.0, max: 3.0, nome: "Estágio 2 – Transição em Consolidação",
+    texto: "Diversas práticas de baixo carbono já estão presentes de forma parcial e mais regular, mas ainda não cobrem a maior parte da propriedade." },
+  { min: 3.0, max: 4.0, nome: "Estágio 3 – Baixo Carbono em Consolidação",
+    texto: "As práticas de baixo carbono predominam na maior parte da propriedade, com bom nível de planejamento e regularidade." },
+  { min: 4.0, max: 5.0001, nome: "Estágio 4 – Baixo Carbono Consolidado",
+    texto: "A propriedade apresenta sistemas de produção sustentáveis consolidados, monitorados e alinhados às diretrizes do Plano ABC+." }
+];
+
+function classificarEstagio(pontuacao) {
+  for (const e of ESTAGIOS) {
+    if (pontuacao >= e.min && pontuacao <= e.max) return e;
+  }
+  return ESTAGIOS[0];
+}
+
+</script>
+<script>
+// Lógica do Diagnóstico de Transição para a Agricultura de Baixo Carbono
+(function () {
+  "use strict";
+
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $all = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  const state = {
+    ident: {
+      nome: "", municipio: "", uf: "", comunidade: "", area: "",
+      atividades: [], outraAtividade: "", tecnico: "", instituicao: "",
+      data: "", obs: ""
+    },
+    respostas: {},   // itemId -> 0..5
+    naoAplica: {},   // dimId -> boolean
+    planejamento: [] // [{atividade, responsavel, prazo}]
+  };
+
+  const TOTAL_ITENS = DIMENSOES.reduce(
+    (acc, d) => acc + d.indicadores.reduce((a, i) => a + i.itens.length, 0), 0
+  );
+
+  function fmt(n) {
+    if (n === null || n === undefined || isNaN(n)) return "—";
+    return n.toFixed(1).replace(".", ",");
+  }
+
+  function slugify(texto) {
+    return (texto || "diagnostico")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9]+/g, "_").toLowerCase().replace(/^_+|_+$/g, "") || "diagnostico";
+  }
+
+  function chaveAvaliacao() {
+    return slugify(state.ident.nome) + "_" + (state.ident.data || new Date().toISOString().slice(0, 10));
+  }
+
+  function bandaDoItem(v) {
+    if (v >= 4) return "consolidado";
+    if (v >= 3) return "transicao";
+    return "desafio";
+  }
+
+  const BANDA_LABEL = {
+    consolidado: "Prática consolidada",
+    transicao: "Em transição",
+    desafio: "Desafio prioritário"
+  };
+
+  /* ---------------- Cálculo ---------------- */
+
+  function pontuarDimensao(dim) {
+    if (state.naoAplica[dim.id]) return null;
+    const vals = [];
+    dim.indicadores.forEach(ind => ind.itens.forEach(it => {
+      const v = state.respostas[it.id];
+      if (typeof v === "number") vals.push(v);
+    }));
+    if (vals.length === 0) return null;
+    return vals.reduce((a, b) => a + b, 0) / vals.length;
+  }
+
+  function pontuarGeral() {
+    const dimScores = DIMENSOES.map(d => ({ id: d.id, nome: d.nome, dim: d, score: pontuarDimensao(d) }));
+    const aplicaveis = dimScores.filter(d => d.score !== null);
+    const overall = aplicaveis.length
+      ? aplicaveis.reduce((a, b) => a + b.score, 0) / aplicaveis.length
+      : null;
+    return { dimScores, overall };
+  }
+
+  /* ---------------- Render: Identificação ---------------- */
+
+  function initIdentificacao() {
+    const hoje = new Date().toISOString().slice(0, 10);
+    const campoData = $("#ident-data");
+    campoData.value = hoje;
+    state.ident.data = hoje;
+
+    ["nome", "municipio", "uf", "comunidade", "area", "tecnico", "instituicao", "obs"].forEach(campo => {
+      const el = $("#ident-" + campo);
+      el.addEventListener("input", () => {
+        state.ident[campo] = el.value;
+        renderLaudo();
+      });
+    });
+    campoData.addEventListener("input", () => { state.ident.data = campoData.value; renderLaudo(); });
+
+    $all(".ident-ativ").forEach(chk => {
+      chk.addEventListener("change", () => {
+        state.ident.atividades = $all(".ident-ativ:checked").map(c => c.value);
+        renderLaudo();
+      });
+    });
+    const outra = $("#ident-outra-atividade");
+    outra.addEventListener("input", () => { state.ident.outraAtividade = outra.value; renderLaudo(); });
+  }
+
+  /* ---------------- Render: Dimensões ---------------- */
+
+  function odsBadges(codigos) {
+    return codigos.map(c => {
+      const o = ODS[c];
+      return `<span class="ods-badge" style="--ods-color:${o.cor}" title="ODS ${c} — ${o.nome}">${c}</span>`;
+    }).join("");
+  }
+
+  function renderDimensoes() {
+    const container = $("#dimensoes-lista");
+    container.innerHTML = DIMENSOES.map((dim, idx) => {
+      const naoAplicavelUI = dim.aplicavelPadrao ? `
+        <label class="na-toggle">
+          <input type="checkbox" class="na-checkbox" data-dim="${dim.id}">
+          <span>${dim.perguntaAplicabilidade ? "Não se aplica — " + dim.perguntaAplicabilidade.replace(/\?$/, "") : "Não se aplica a esta propriedade"}</span>
+        </label>` : "";
+
+      const indicadoresHtml = dim.indicadores.map(ind => `
+        <div class="indicador">
+          <h4 class="indicador-nome">${ind.nome}</h4>
+          ${ind.itens.map(item => renderItem(item)).join("")}
+        </div>
+      `).join("");
+
+      return `
+        <details class="dim-card" data-dim-id="${dim.id}" ${idx === 0 ? "open" : ""}>
+          <summary class="dim-header">
+            <div class="dim-header-main">
+              <span class="dim-index">${dim.id}</span>
+              <span class="dim-nome">${dim.nome}</span>
+            </div>
+            <div class="dim-header-meta">
+              <span class="ods-row">${odsBadges(dim.ods)}</span>
+              <span class="dim-score-pill" id="dim-score-${dim.id}">— / 5</span>
+            </div>
+          </summary>
+          <div class="dim-content">
+            <p class="dim-resumo">${dim.resumo}</p>
+            ${naoAplicavelUI}
+            <div class="dim-itens">${indicadoresHtml}</div>
+          </div>
+        </details>
+      `;
+    }).join("");
+
+    // listeners: escala buttons
+    $all(".scale-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const itemEl = btn.closest(".item");
+        const itemId = itemEl.dataset.item;
+        const val = Number(btn.dataset.val);
+        state.respostas[itemId] = val;
+        $all(".scale-btn", itemEl).forEach(b => b.classList.toggle("selected", b === btn));
+        $(".item-desc", itemEl).textContent = itemEl.dataset.niveis.split("||")[val];
+        itemEl.classList.add("respondido");
+        recalcAndRender();
+      });
+      btn.addEventListener("mouseenter", () => {
+        const itemEl = btn.closest(".item");
+        const val = Number(btn.dataset.val);
+        $(".item-desc", itemEl).textContent = itemEl.dataset.niveis.split("||")[val];
+      });
+      btn.addEventListener("mouseleave", () => {
+        const itemEl = btn.closest(".item");
+        const itemId = itemEl.dataset.item;
+        const selecionado = state.respostas[itemId];
+        $(".item-desc", itemEl).textContent = typeof selecionado === "number"
+          ? itemEl.dataset.niveis.split("||")[selecionado]
+          : "Toque ou passe o cursor sobre uma pontuação (0 a 5) para ver a descrição.";
+      });
+    });
+
+    // listeners: não se aplica
+    $all(".na-checkbox").forEach(chk => {
+      chk.addEventListener("change", () => {
+        const dimId = chk.dataset.dim;
+        state.naoAplica[dimId] = chk.checked;
+        const card = $(`.dim-card[data-dim-id="${dimId}"]`);
+        card.classList.toggle("na-ativo", chk.checked);
+        $all(".scale-btn", card).forEach(b => b.disabled = chk.checked);
+        recalcAndRender();
+      });
+    });
+  }
+
+  function renderItem(item) {
+    const niveis = item.niveis.join("||");
+    return `
+      <div class="item" data-item="${item.id}" data-niveis="${niveis.replace(/"/g, "&quot;")}">
+        <p class="item-text">${item.texto}</p>
+        <div class="scale" role="group" aria-label="Pontuação de 0 a 5 para: ${item.texto}">
+          ${[0, 1, 2, 3, 4, 5].map(v => `<button type="button" class="scale-btn" data-val="${v}">${v}</button>`).join("")}
+        </div>
+        <p class="item-desc">Toque ou passe o cursor sobre uma pontuação (0 a 5) para ver a descrição.</p>
+      </div>
+    `;
+  }
+
+  /* ---------------- Barra de progresso ---------------- */
+
+  function renderResumoBarra() {
+    const respondidos = Object.keys(state.respostas).length;
+    const { overall } = pontuarGeral();
+    $("#progresso-texto").textContent = `${respondidos} de ${TOTAL_ITENS} itens avaliados`;
+    $("#progresso-barra-fill").style.width = `${Math.round((respondidos / TOTAL_ITENS) * 100)}%`;
+    $("#pontuacao-atual").textContent = overall === null ? "—" : fmt(overall) + " / 5";
+    DIMENSOES.forEach(d => {
+      const el = $("#dim-score-" + d.id);
+      if (!el) return;
+      if (state.naoAplica[d.id]) { el.textContent = "Não se aplica"; return; }
+      const sc = pontuarDimensao(d);
+      el.textContent = sc === null ? "— / 5" : fmt(sc) + " / 5";
+    });
+  }
+
+  function recalcAndRender() {
+    renderResumoBarra();
+    renderLaudo();
+  }
+
+  /* ---------------- Radar SVG ---------------- */
+
+  function radarSVG(dimScores) {
+    const n = dimScores.length;
+    const cx = 190, cy = 170, R = 130;
+    const angle = i => (Math.PI * 2 * i) / n - Math.PI / 2;
+    const pt = (i, r) => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
+
+    const rings = [1, 2, 3, 4, 5].map(ring => {
+      const pts = dimScores.map((_, i) => pt(i, (ring / 5) * R).join(",")).join(" ");
+      return `<polygon points="${pts}" class="radar-ring" />`;
+    }).join("");
+
+    const axes = dimScores.map((d, i) => {
+      const [x, y] = pt(i, R);
+      return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="radar-axis" />`;
+    }).join("");
+
+    const dataPts = dimScores.map((d, i) => {
+      const val = d.score === null ? 0 : d.score;
+      const [x, y] = pt(i, (val / 5) * R);
+      return `${x},${y}`;
+    }).join(" ");
+
+    const labels = dimScores.map((d, i) => {
+      const [x, y] = pt(i, R + 26);
+      const anchor = Math.abs(x - cx) < 5 ? "middle" : (x > cx ? "start" : "end");
+      return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="radar-label" dominant-baseline="middle">${d.id}</text>`;
+    }).join("");
+
+    return `
+      <svg viewBox="0 0 380 340" class="radar-svg" role="img" aria-label="Gráfico radar com a pontuação de cada dimensão">
+        ${rings}
+        ${axes}
+        <polygon points="${dataPts}" class="radar-data" />
+        ${labels}
+      </svg>
+    `;
+  }
+
+  /* ---------------- Laudo ---------------- */
+
+  function estagioBadgeClass(estagio) {
+    const idx = ESTAGIOS.indexOf(estagio);
+    return "estagio-" + idx;
+  }
+
+  function recapIdentificacao() {
+    const i = state.ident;
+    const atividades = [...i.atividades];
+    if (i.atividades.includes("Outra") && i.outraAtividade) {
+      atividades[atividades.indexOf("Outra")] = "Outra: " + i.outraAtividade;
+    }
+    const linha = (rotulo, valor) => `<div class="recap-linha"><span>${rotulo}</span><strong>${valor && String(valor).trim() ? valor : "—"}</strong></div>`;
+    return `
+      <div class="recap-grid">
+        ${linha("Família / produtor(a)", i.nome)}
+        ${linha("Município / UF", [i.municipio, i.uf].filter(Boolean).join(" / "))}
+        ${linha("Comunidade / assentamento", i.comunidade)}
+        ${linha("Área total (ha)", i.area)}
+        ${linha("Atividades", atividades.join(", "))}
+        ${linha("Técnico(a) responsável", i.tecnico)}
+        ${linha("Instituição / organização", i.instituicao)}
+        ${linha("Data da avaliação", i.data ? i.data.split("-").reverse().join("/") : "")}
+      </div>
+      ${i.obs ? `<p class="recap-obs"><strong>Observações do(a) técnico(a):</strong> ${i.obs}</p>` : ""}
+    `;
+  }
+
+  function tabelaDimensoes(dimScores) {
+    return `
+      <table class="tabela-dim">
+        <thead><tr><th>Dimensão</th><th>ODS relacionados</th><th>Pontuação</th><th>Estágio</th></tr></thead>
+        <tbody>
+          ${dimScores.map(d => {
+            if (state.naoAplica[d.id]) {
+              return `<tr class="linha-na"><td>${d.id} — ${d.nome}</td><td>${odsBadges(d.dim.ods)}</td><td colspan="2">Não se aplica a esta propriedade</td></tr>`;
+            }
+            const est = d.score === null ? null : classificarEstagio(d.score);
+            return `<tr>
+              <td>${d.id} — ${d.nome}</td>
+              <td>${odsBadges(d.dim.ods)}</td>
+              <td>${d.score === null ? "Não avaliado" : fmt(d.score) + " / 5"}</td>
+              <td>${est ? est.nome.replace(/^Estágio \d+ – /, "") : "—"}</td>
+            </tr>`;
+          }).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function obterTriagem() {
+    const grupos = { consolidado: [], transicao: [], desafio: [] };
+    DIMENSOES.forEach(dim => {
+      if (state.naoAplica[dim.id]) return;
+      dim.indicadores.forEach(ind => ind.itens.forEach(item => {
+        const v = state.respostas[item.id];
+        if (typeof v !== "number") return;
+        grupos[bandaDoItem(v)].push({ dim: dim.nome, dimId: dim.id, texto: item.texto, v });
+      }));
+    });
+    return grupos;
+  }
+
+  function triagemItens() {
+    const grupos = obterTriagem();
+    const bloco = (chave, titulo, classe) => {
+      const lista = grupos[chave];
+      if (lista.length === 0) return `<div class="triagem-col ${classe}"><h4>${titulo}</h4><p class="triagem-vazio">Nenhum item nesta faixa até o momento.</p></div>`;
+      return `<div class="triagem-col ${classe}">
+        <h4>${titulo} <span class="triagem-count">${lista.length}</span></h4>
+        <ul>${lista.map(x => `<li><span class="triagem-dim">${x.dimId}</span> ${x.texto} <strong>(${x.v})</strong></li>`).join("")}</ul>
+      </div>`;
+    };
+    return `<div class="triagem-grid">
+      ${bloco("consolidado", "Práticas consolidadas (4 e 5)", "consolidado")}
+      ${bloco("transicao", "Em transição (3)", "transicao")}
+      ${bloco("desafio", "Desafios prioritários (0 a 2)", "desafio")}
+    </div>`;
+  }
+
+  function recomendacoes(dimScores) {
+    const candidatas = dimScores
+      .filter(d => d.score !== null && !state.naoAplica[d.id])
+      .sort((a, b) => a.score - b.score)
+      .slice(0, 3)
+      .filter(d => d.score < 4);
+    if (candidatas.length === 0) {
+      return `<p>Não há dimensões abaixo do patamar de consolidação (pontuação 4) entre as avaliadas até o momento. Recomenda-se manter o monitoramento e a assistência técnica continuada.</p>`;
+    }
+    return `<ol class="recomendacoes-lista">
+      ${candidatas.map(d => `<li><strong>${d.id} — ${d.nome}</strong> (pontuação ${fmt(d.score)}/5): priorizar ações de ATER, capacitação e planejamento voltadas a esta dimensão, com foco nos itens classificados como desafio prioritário.</li>`).join("")}
+    </ol>`;
+  }
+
+  function renderLaudo() {
+    const alvo = $("#laudo-conteudo");
+    const respondidos = Object.keys(state.respostas).length;
+    if (respondidos === 0) {
+      alvo.innerHTML = `<p class="laudo-placeholder">O laudo técnico será gerado automaticamente, em tempo real, à medida que os itens do diagnóstico forem preenchidos acima.</p>`;
+      return;
+    }
+
+    const { dimScores, overall } = pontuarGeral();
+    const estagio = overall === null ? null : classificarEstagio(overall);
+    const dataGeracao = new Date().toLocaleString("pt-BR");
+
+    alvo.innerHTML = `
+      <div class="laudo-cabecalho">
+        <h3>1. Identificação</h3>
+        ${recapIdentificacao()}
+      </div>
+
+      <div class="laudo-resultado">
+        <h3>2. Resultado geral</h3>
+        <div class="resultado-caixa">
+          <div class="resultado-numero">${overall === null ? "—" : fmt(overall)}<span>/5</span></div>
+          <div class="resultado-texto">
+            <p class="resultado-estagio">${estagio ? estagio.nome : "Aguardando itens suficientes para classificação"}</p>
+            <p>${estagio ? estagio.texto : ""}</p>
+            <p class="resultado-cobertura">${respondidos} de ${TOTAL_ITENS} itens avaliados (${Math.round((respondidos / TOTAL_ITENS) * 100)}%)${Object.values(state.naoAplica).some(Boolean) ? " · algumas dimensões marcadas como não aplicáveis" : ""}.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="laudo-radar">
+        <h3>3. Panorama por dimensão</h3>
+        <div class="radar-wrap">
+          ${radarSVG(dimScores)}
+          ${tabelaDimensoes(dimScores)}
+        </div>
+      </div>
+
+      <div class="laudo-triagem">
+        <h3>4. Triagem de itens</h3>
+        ${triagemItens()}
+      </div>
+
+      <div class="laudo-recomendacoes">
+        <h3>5. Prioridades recomendadas</h3>
+        ${recomendacoes(dimScores)}
+      </div>
+
+      <div class="laudo-consideracoes">
+        <h3>6. Considerações finais</h3>
+        <p>Este laudo sintetiza um autodiagnóstico técnico participativo sobre o estágio de transição da unidade produtiva da agricultura convencional para sistemas de baixo carbono, com base nas estratégias e nos Sistemas, Práticas, Produtos e Processos de Produção Sustentáveis (SPS<sub>ABC</sub>) do Plano ABC+ (2020-2030). O resultado não constitui certificação oficial, servindo como instrumento de planejamento para a assistência técnica e extensão rural (ATER) e para o acompanhamento da evolução da propriedade ao longo do tempo.</p>
+      </div>
+
+      <div class="laudo-assinatura">
+        <div class="assinatura-bloco"><span class="linha"></span><small>${state.ident.tecnico || "Técnico(a) responsável"}${state.ident.instituicao ? " — " + state.ident.instituicao : ""}</small></div>
+        <div class="assinatura-bloco"><span class="linha"></span><small>${state.ident.nome || "Representante da família / produtor(a)"}</small></div>
+      </div>
+
+      <p class="laudo-rodape">Laudo gerado automaticamente em ${dataGeracao} · Ferramenta de diagnóstico com base no Plano ABC+ (MAPA, 2021) · Elaboração: ${AUTORIA.autora} — ${AUTORIA.instituicao}.</p>
+    `;
+  }
+
+  /* ---------------- CSV ---------------- */
+
+  // Delimitador ";" e dica "sep=;" para abertura correta e já separada em
+  // colunas no Excel (padrão Brasil) e em outras planilhas/bancos de dados.
+  const CSV_DELIM = ";";
+  const csvEsc = v => '"' + String(v === undefined || v === null ? "" : v).replace(/"/g, '""') + '"';
+  function montarCSV(cols, linhas) {
+    let csv = "\uFEFF" + "sep=" + CSV_DELIM + "\r\n";
+    csv += cols.map(csvEsc).join(CSV_DELIM) + "\r\n";
+    linhas.forEach(linha => { csv += linha.map(csvEsc).join(CSV_DELIM) + "\r\n"; });
+    return csv;
+  }
+  function baixarCSV(csv, nomeArquivo) {
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = nomeArquivo;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function gerarLinhaCSV() {
+    const cols = [];
+    const vals = [];
+    const push = (c, v) => { cols.push(c); vals.push(v === undefined || v === null ? "" : v); };
+
+    push("data_avaliacao", state.ident.data);
+    push("nome_familia_produtor", state.ident.nome);
+    push("municipio", state.ident.municipio);
+    push("uf", state.ident.uf);
+    push("comunidade_assentamento", state.ident.comunidade);
+    push("area_total_ha", state.ident.area);
+    push("atividades", state.ident.atividades.join("|"));
+    push("outra_atividade", state.ident.outraAtividade);
+    push("tecnico_responsavel", state.ident.tecnico);
+    push("instituicao_organizacao", state.ident.instituicao);
+    push("observacoes", (state.ident.obs || "").replace(/\r?\n/g, " "));
+
+    DIMENSOES.forEach(dim => dim.indicadores.forEach(ind => ind.itens.forEach(item => {
+      push(item.id, state.respostas[item.id] !== undefined ? state.respostas[item.id] : "");
+    })));
+
+    DIMENSOES.forEach(dim => {
+      const sc = pontuarDimensao(dim);
+      push("score_" + dim.id, sc === null ? "" : sc.toFixed(2));
+      push("naoaplica_" + dim.id, state.naoAplica[dim.id] ? "1" : "0");
+    });
+
+    const { overall } = pontuarGeral();
+    push("score_geral", overall === null ? "" : overall.toFixed(2));
+    push("estagio_geral", overall === null ? "" : classificarEstagio(overall).nome);
+    push("elaboracao_ferramenta", AUTORIA.autora + " - " + AUTORIA.instituicao);
+    push("timestamp_exportacao", new Date().toISOString());
+
+    return { cols, vals };
+  }
+
+  function exportarCSV() {
+    const { cols, vals } = gerarLinhaCSV();
+    const csv = montarCSV(cols, [vals]);
+    baixarCSV(csv, `diagnostico_abc_${chaveAvaliacao()}.csv`);
+  }
+
+  /* ---------------- Plano de ação ---------------- */
+
+  function novaLinhaPlano(prefill) {
+    prefill = prefill || {};
+    return { atividade: prefill.atividade || "", responsavel: prefill.responsavel || "", prazo: prefill.prazo || "" };
+  }
+
+  function linhaEmBranco(l) {
+    return !l.atividade.trim() && !l.responsavel.trim() && !l.prazo.trim();
+  }
+
+  // Cola apenas texto puro dentro das células editáveis do plano (sem formatação colada de fora).
+  function colarTextoPuro(e) {
+    e.preventDefault();
+    const texto = (e.clipboardData || window.clipboardData).getData("text/plain");
+    if (document.queryCommandSupported && document.queryCommandSupported("insertText")) {
+      document.execCommand("insertText", false, texto);
+    } else {
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        const range = sel.getRangeAt(0);
+        range.deleteContents();
+        range.insertNode(document.createTextNode(texto));
+        range.collapse(false);
+      }
+    }
+  }
+
+  function criarLinhaPlanoDOM(idx) {
+    const linha = state.planejamento[idx];
+    const tr = document.createElement("tr");
+    tr.dataset.idx = String(idx);
+
+    const campos = [
+      ["atividade", "col-atividade", "Ex.: Implantar cercamento de proteção da nascente"],
+      ["responsavel", "col-responsavel", "Nome"],
+      ["prazo", "col-prazo", "Ex.: 30/11/2026 ou \u201cpróxima safra\u201d"]
+    ];
+
+    campos.forEach(([campo, classe, placeholder]) => {
+      const td = document.createElement("td");
+      td.className = classe;
+      const celula = document.createElement("div");
+      celula.className = "plano-input";
+      celula.contentEditable = "true";
+      celula.tabIndex = 0;
+      celula.setAttribute("role", "textbox");
+      celula.setAttribute("aria-multiline", "true");
+      celula.dataset.campo = campo;
+      celula.dataset.placeholder = placeholder;
+      celula.textContent = linha[campo] || "";
+      celula.addEventListener("input", () => { state.planejamento[idx][campo] = celula.textContent; });
+      celula.addEventListener("paste", colarTextoPuro);
+      celula.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
+      td.appendChild(celula);
+      tr.appendChild(td);
+    });
+
+    const tdRemover = document.createElement("td");
+    tdRemover.className = "col-remover no-print";
+    const btnRemover = document.createElement("button");
+    btnRemover.type = "button";
+    btnRemover.className = "plano-remover";
+    btnRemover.title = "Remover linha";
+    btnRemover.textContent = "×";
+    btnRemover.addEventListener("click", () => {
+      state.planejamento.splice(idx, 1);
+      renderPlanejamento();
+    });
+    tdRemover.appendChild(btnRemover);
+    tr.appendChild(tdRemover);
+
+    return tr;
+  }
+
+  function renderPlanejamento() {
+    const tbody = $("#plano-corpo");
+    if (!tbody) return;
+    tbody.innerHTML = "";
+    if (state.planejamento.length === 0) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td colspan="4" class="plano-vazio">Nenhuma ação adicionada ainda. Use "Adicionar linha" ou "Sugerir a partir dos desafios identificados".</td>`;
+      tbody.appendChild(tr);
+      return;
+    }
+    state.planejamento.forEach((_, idx) => tbody.appendChild(criarLinhaPlanoDOM(idx)));
+  }
+
+  function adicionarLinhaPlano() {
+    state.planejamento.push(novaLinhaPlano());
+    renderPlanejamento();
+    const celulas = $all("#plano-corpo tr:last-child .plano-input");
+    if (celulas[0]) celulas[0].focus();
+  }
+
+  function sugerirAcoesPlano() {
+    // Linhas em branco (sem qualquer edição manual) são descartadas antes de sugerir,
+    // para não misturar linhas vazias com as sugestões geradas automaticamente.
+    state.planejamento = state.planejamento.filter(l => !linhaEmBranco(l));
+
+    const desafios = obterTriagem().desafio;
+    const existentes = new Set(state.planejamento.map(l => l.atividade));
+    desafios.forEach(item => {
+      const atividade = `${item.dimId} — ${item.texto} (nota ${item.v})`;
+      if (!existentes.has(atividade)) {
+        state.planejamento.push(novaLinhaPlano({ atividade }));
+        existentes.add(atividade);
+      }
+    });
+    renderPlanejamento();
+  }
+
+  function exportarPlanoCSV() {
+    const cols = ["atividade", "responsavel", "prazo"];
+    const linhas = state.planejamento
+      .filter(l => l.atividade || l.responsavel || l.prazo)
+      .map(l => [l.atividade, l.responsavel, l.prazo]);
+    const csv = montarCSV(cols, linhas);
+    baixarCSV(csv, `plano_acao_${chaveAvaliacao()}.csv`);
+  }
+
+  /* ---------------- Impressão ---------------- */
+
+  function abrirTodasDimensoes() {
+    $all(".dim-card").forEach(d => { d.open = true; });
+  }
+
+  function imprimirCompleto() {
+    const estados = $all(".dim-card").map(d => d.open);
+    abrirTodasDimensoes();
+    window.print();
+    setTimeout(() => { $all(".dim-card").forEach((d, i) => { d.open = estados[i]; }); }, 600);
+  }
+
+  function imprimirResumo() {
+    document.body.classList.add("print-summary-only");
+    window.print();
+    setTimeout(() => document.body.classList.remove("print-summary-only"), 600);
+  }
+
+  window.addEventListener("afterprint", () => document.body.classList.remove("print-summary-only"));
+
+  /* ---------------- Manual ---------------- */
+
+  function renderEscalaGeral() {
+    const el = $("#escala-geral-lista");
+    if (!el) return;
+    el.innerHTML = ESCALA_GERAL.map((desc, i) => `<div class="nivel-num">${i}</div><div>${desc}</div>`).join("");
+  }
+
+  /* ---------------- Init ---------------- */
+
+  function init() {
+    $("#autoria-nome").textContent = AUTORIA.autora;
+    $("#autoria-instituicao").textContent = AUTORIA.instituicao;
+    $("#autoria-nome2").textContent = AUTORIA.autora;
+    $("#autoria-instituicao2").textContent = AUTORIA.instituicao;
+    initIdentificacao();
+    renderEscalaGeral();
+    renderDimensoes();
+    renderResumoBarra();
+    renderLaudo();
+
+    state.planejamento = [novaLinhaPlano(), novaLinhaPlano(), novaLinhaPlano()];
+    renderPlanejamento();
+
+    $("#btn-csv").addEventListener("click", exportarCSV);
+    $("#btn-print-full").addEventListener("click", imprimirCompleto);
+    $("#btn-print-resumo").addEventListener("click", imprimirResumo);
+    $("#btn-plano-add").addEventListener("click", adicionarLinhaPlano);
+    $("#btn-plano-sugerir").addEventListener("click", sugerirAcoesPlano);
+    $("#btn-plano-csv").addEventListener("click", exportarPlanoCSV);
+  }
+
+  document.addEventListener("DOMContentLoaded", init);
+})();
+
+</script>
+</body>
+</html>
